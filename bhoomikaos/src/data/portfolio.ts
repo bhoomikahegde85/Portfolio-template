@@ -427,19 +427,31 @@ export const portfolio: Portfolio = {
     },
     {
       id: "phase-stretch",
-      title: "Phase Stretch Transform",
+      title: "Phase Stretch Transform and Adversarial Perturbations",
       shortTitle: "Phase Stretch Transform",
+      year: "2026",
       status: "in-progress",
-      abstract:
-        "Ongoing. I'll write this up once there's something worth sharing.",
-      methodology: [],
-      findings: [
-        { text: "Work in progress. No results to report yet.", level: "ongoing" },
+      authors: "B. R. Hegde",
+      abstract: "Do adversarial attacks leave a trace in the phase of the Phase Stretch Transform (PST) that ordinary noise doesn't? I test this on CIFAR-10 with my own differentiable PST, independently trained classifiers and controls matched to each attack's energy.",
+      methodology: [
+        "A differentiable PST, checked against the PhyCV reference implementation on synthetic inputs.",
+        "FGSM and PGD attacks (ε = 8/255) on ResNet-18 classifiers trained on CIFAR-10, across three seeds.",
+        "Controls matched to each adversarial example's RMS: random-sign, Gaussian, low-frequency, shuffled and sign-reversed noise.",
+        "A linear detector on PST features, a white-box adaptive attack, and image-bootstrap confidence intervals. Calibration uses validation data only; the test split stays untouched.",
       ],
-      metrics: [],
-      technologies: [],
-      links: [],
-      placeholder: true,
+      findings: [
+        { text: "In a one-seed pilot, a detector on PST features reached an AUC of 0.897 on FGSM and 0.776 on PGD, and chance (0.509) on a low-frequency control.", level: "exploratory" },
+        { text: "Noise with the same RMS and no classifier involved reproduced those AUCs within 0.034, so the detector may be measuring perturbation energy rather than adversarial structure. An adaptive attack evaded it.", level: "exploratory" },
+        { text: "Across three seeds the attacks reproducibly change selected PST phase summaries, but they show no attack-specific signal beyond the RMS-matched controls.", level: "exploratory" },
+        { text: "Next: whether PST adds anything as an extra classification input (RGB vs PST vs RGB+PST vs RGB+Sobel/Scharr), using an equivalence test with a ±0.5 percentage-point margin.", level: "ongoing" },
+      ],
+      metrics: [
+        { label: "Pilot detector AUC (FGSM)", value: "0.897", detail: "One seed; ResNet-18", level: "exploratory" },
+        { label: "Same-energy noise", value: "±0.034", detail: "Reproduced the attack AUCs", level: "exploratory" },
+        { label: "Seeds", value: "3", detail: "Independently trained classifiers", level: "exploratory" },
+      ],
+      technologies: ["Phase Stretch Transform", "PhyCV", "CIFAR-10", "ResNet-18", "FGSM / PGD", "Bootstrap CIs", "Equivalence testing"],
+      links: [{ label: "PST paper (Asghari & Jalali, 2015)", href: "https://doi.org/10.1155/2015/687819", kind: "paper" }],
     },
   ],
 
@@ -696,8 +708,19 @@ export const portfolio: Portfolio = {
       id: "learning",
       title: "What I'm learning right now",
       kicker: "In progress",
-      body: ["Still writing this one."],
-      placeholder: true,
+      body: [
+        "Most of my learning right now happens in a research project on the Phase Stretch Transform (PST). PST comes from the Jalali Lab at UCLA. It is inspired by photonic time stretch and finds edges and texture through a pure phase operation, where most edge detectors work on amplitude. It ships in PhyCV, the lab's open-source library of physics-inspired computer vision.",
+        "My question: when an attack like FGSM or PGD nudges a CIFAR-10 image just enough to fool a classifier, does PST phase pick up that change in a way ordinary noise doesn't? I wrote my own differentiable PST, checked it against PhyCV's reference implementation, and tested it on three independently trained classifiers with controls matched to each attack's energy.",
+        "So far the answer is a careful no. The attacks shift PST phase reproducibly, and in my pilot a detector on PST features reached an AUC of 0.897 on FGSM. Random noise with the same energy produced almost the same scores, though, so the detector may be measuring perturbation energy rather than adversarial structure, and an adaptive attack got past it. It's the same lesson as my EEG work: a good number needs the right control before it means anything.",
+        "Next I'm testing whether PST helps as an extra input for classification, comparing RGB, PST, RGB plus PST, and RGB plus classic edge filters. I'm using an equivalence test, because a deterministic transform can't add information that isn't already in the RGB image.",
+        "Outside the lab I'm reading the dermatology literature on the skin barrier. That's in the skincare note.",
+      ],
+      items: [
+        "Phase Stretch Transform: Asghari & Jalali (2015)",
+        "PhyCV, Jalali Lab's physics-inspired vision library (PST, PAGE, VEViD)",
+        "Adversarial robustness: FGSM, PGD and adaptive attacks",
+        "Equivalence testing (TOST) for showing no meaningful difference",
+      ],
     },
     {
       id: "interests",
@@ -705,13 +728,6 @@ export const portfolio: Portfolio = {
       kicker: "Hobbies",
       body: ["Things I've done away from a laptop."],
       items: ["Carrom: state-level awardee", "Yoga: state-level awardee", "Part of a Guinness World Record"],
-    },
-    {
-      id: "books",
-      title: "Books & ideas",
-      kicker: "Reading list",
-      body: ["Still writing this one."],
-      placeholder: true,
     },
     {
       id: "outside",
@@ -726,8 +742,18 @@ export const portfolio: Portfolio = {
       id: "skincare",
       title: "Skincare & the science of formulations",
       kicker: "A quieter obsession",
-      body: ["I like the science behind skincare formulations. Notes coming soon."],
-      placeholder: true,
+      body: [
+        "I like the science behind skincare formulations, so I've started reading the dermatology literature the way I'd read an ML paper: what the claim is, what evidence backs it, and what's still uncertain.",
+        "The idea that changed how I see skin: the outermost layer, the stratum corneum, works as one defensive system. Hydration, antimicrobial defence, shedding and the permeability barrier share the same lipids and pathways, so disturbing one can affect the others.",
+        "A few details that stuck. The upper epidermis sits at a pH of about 4.5 to 5.0, and that acidity shapes lipid processing, barrier repair and how cells shed. Barrier lipids (ceramides, cholesterol and free fatty acids) need the right proportions: in the studies Elias reviews, an incomplete mix delays recovery, an equimolar mix normalises it, and a 3:1:1 ratio can speed it up. I also liked a lesson from the histidine-to-urocanic-acid story: a biologically plausible mechanism isn't necessarily the dominant one.",
+        "Sensitive skin turned out to have a precise definition. A 2017 expert consensus describes it as a syndrome of stinging, burning, pain, itch or tingling in response to things that normally shouldn't cause them, and the skin can look completely normal.",
+        "Where it meets ML: if two products contain the same three ingredients in different proportions, will they produce the same response? I'm exploring whether a model could predict how quickly someone's barrier recovers after a formulation, learn how lipid ratios affect that recovery, or describe skin better with measurable barrier traits than with the usual skin-type labels. I still need to check the recent literature before calling any of this a research gap.",
+      ],
+      items: [
+        "Elias (2005): the stratum corneum as an integrated defensive system",
+        "Elias & Choi (2005), Experimental Dermatology: interactions among stratum corneum defensive functions",
+        "Misery et al. (2017), Acta Dermato-Venereologica: an expert definition of sensitive skin",
+      ],
     },
   ],
 };
