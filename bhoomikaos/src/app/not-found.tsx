@@ -7,7 +7,7 @@ export default function NotFound() {
       <h1 className="font-serif text-[40px] leading-none">This page doesn&apos;t exist.</h1>
       <div className="mt-2 flex gap-4 text-[14px]">
         <Link href="/" className="font-medium text-accent underline-offset-4 hover:underline">Back to the desktop</Link>
-        <a href="https://bhoomikahegde.com" className="font-medium text-accent underline-offset-4 hover:underline">Recruiter Mode</a>
+        <a href="/recruiter" className="font-medium text-accent underline-offset-4 hover:underline">Recruiter Mode</a>
       </div>
     </main>
   );
