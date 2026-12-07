@@ -707,13 +707,6 @@ export const portfolio: Portfolio = {
       items: ["Carrom: state-level awardee", "Yoga: state-level awardee", "Part of a Guinness World Record"],
     },
     {
-      id: "books",
-      title: "Books & ideas",
-      kicker: "Reading list",
-      body: ["Still writing this one."],
-      placeholder: true,
-    },
-    {
       id: "outside",
       title: "Life outside engineering",
       kicker: "Campus & community",
@@ -726,8 +719,18 @@ export const portfolio: Portfolio = {
       id: "skincare",
       title: "Skincare & the science of formulations",
       kicker: "A quieter obsession",
-      body: ["I like the science behind skincare formulations. Notes coming soon."],
-      placeholder: true,
+      body: [
+        "I like the science behind skincare formulations, so I've started reading the dermatology literature the way I'd read an ML paper: what the claim is, what evidence backs it, and what's still uncertain.",
+        "The idea that changed how I see skin: the outermost layer, the stratum corneum, works as one defensive system. Hydration, antimicrobial defence, shedding and the permeability barrier share the same lipids and pathways, so disturbing one can affect the others.",
+        "A few details that stuck. The upper epidermis sits at a pH of about 4.5 to 5.0, and that acidity shapes lipid processing, barrier repair and how cells shed. Barrier lipids (ceramides, cholesterol and free fatty acids) need the right proportions: in the studies Elias reviews, an incomplete mix delays recovery, an equimolar mix normalises it, and a 3:1:1 ratio can speed it up. I also liked a lesson from the histidine-to-urocanic-acid story: a biologically plausible mechanism isn't necessarily the dominant one.",
+        "Sensitive skin turned out to have a precise definition. A 2017 expert consensus describes it as a syndrome of stinging, burning, pain, itch or tingling in response to things that normally shouldn't cause them, and the skin can look completely normal.",
+        "Where it meets ML: if two products contain the same three ingredients in different proportions, will they produce the same response? I'm exploring whether a model could predict how quickly someone's barrier recovers after a formulation, learn how lipid ratios affect that recovery, or describe skin better with measurable barrier traits than with the usual skin-type labels. I still need to check the recent literature before calling any of this a research gap.",
+      ],
+      items: [
+        "Elias (2005): the stratum corneum as an integrated defensive system",
+        "Elias & Choi (2005), Experimental Dermatology: interactions among stratum corneum defensive functions",
+        "Misery et al. (2017), Acta Dermato-Venereologica: an expert definition of sensitive skin",
+      ],
     },
   ],
 };
