@@ -4,20 +4,20 @@
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
-<title>Bhoomika Hegde — AI Engineer &amp; Researcher</title>
-<meta name="description" content="Bhoomika R Hegde — research-driven AI engineer working on reliable ML systems, computational neuroscience validation, representation learning, and production data pipelines." />
+<title>Bhoomika Hegde — Machine Learning Engineer &amp; Researcher</title>
+<meta name="description" content="Bhoomika R Hegde — research-driven ML engineer working on reliable ML systems, computational neuroscience validation, representation learning, and production data pipelines." />
 <link rel="canonical" href="https://bhoomikahegde.com/" />
 
 <meta property="og:type" content="website" />
 <meta property="og:url" content="https://bhoomikahegde.com/" />
-<meta property="og:title" content="Bhoomika Hegde — AI Engineer &amp; Researcher" />
-<meta property="og:description" content="Research-driven AI engineer building reliable ML systems, validation-first analysis pipelines, and representation learning methods." />
+<meta property="og:title" content="Bhoomika Hegde — Machine Learning Engineer &amp; Researcher" />
+<meta property="og:description" content="Research-driven ML engineer building reliable ML systems, validation-first analysis pipelines, and representation learning methods." />
 <meta property="og:image" content="https://bhoomikahegde.com/assets/profile.jpg" />
 
 <meta name="twitter:card" content="summary_large_image" />
 <meta name="twitter:url" content="https://bhoomikahegde.com/" />
-<meta name="twitter:title" content="Bhoomika Hegde — AIML Engineer &amp; Researcher" />
-<meta name="twitter:description" content="Research-driven AI engineer building reliable ML systems, validation-first analysis pipelines, and representation learning methods." />
+<meta name="twitter:title" content="Bhoomika Hegde — Machine Learning Engineer &amp; Researcher" />
+<meta name="twitter:description" content="Research-driven ML engineer building reliable ML systems, validation-first analysis pipelines, and representation learning methods." />
 <meta name="twitter:image" content="https://bhoomikahegde.com/assets/profile.jpg" />
 
 <link rel="icon" type="image/svg+xml" href="favicon.svg" />
@@ -176,6 +176,15 @@
                 </div>
               </li>
 
+              <li class="pub-item reveal">
+                <div class="pub-year">2026</div>
+                <div class="pub-details">
+                  <p class="pub-title">Recovering Missing Trial Labels From Randomization Constraints: A Validation Pipeline for Small-Sample EEG Decoding</p>
+                  <p class="pub-meta">B. R. Hegde &nbsp;·&nbsp; <em>arXiv (in preparation)</em> &nbsp;·&nbsp; <a href="research.html">Case study</a></p>
+                  <div class="pub-links"><span class="pub-badge">IN PREPARATION</span></div>
+                </div>
+              </li>
+
             </ol>
           </div>
         </div>
@@ -250,9 +259,9 @@
                 aria-label="Relational Knowledge Graph for Question Answering on Relational Databases — view on GitHub">
               <p class="card-eyebrow">Backend · Systems · 2024</p>
               <h3 class="card-title" tabindex="-1">Relational Knowledge Graph for Question Answering on Relational Databases</h3>
-              <p class="card-body">Built a question-answering layer for relational databases. The system reads the database schema, builds a relational knowledge graph, and uses that structure to plan queries and trace how an answer was found.</p>
+              <p class="card-body">Built natural-language question answering over relational databases. The system turns the schema into a knowledge graph with RDF, queries it with SPARQL, and adds transformer embeddings and semantic search so questions don’t have to match the schema word for word.</p>
               <div class="card-footer">
-                <ul class="tag-row" aria-label="Technologies"><li>Python</li><li>SQL</li><li>Graph Theory</li></ul>
+                <ul class="tag-row" aria-label="Technologies"><li>Python</li><li>RDF</li><li>SPARQL</li><li>Embeddings</li></ul>
                 <span class="card-gh-label">View on GitHub <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></svg></span>
               </div>
             </a>
@@ -298,9 +307,10 @@
             <div class="timeline-content">
               <h3 class="timeline-role">ML Engineer - I</h3>
               <ul>
-                <li>Built a creator–campaign matching system using creator content and profile signals. On a 135-brief benchmark, improved Top-1 accuracy from 83% to 90% and Top-5 from 80% to 91%, reducing missed matches from 9 to 1.</li>
-                <li>Compared dense, keyword and hybrid retrieval, then tuned ranking and LLM reranking. A confidence check skips reranking on 34% of queries without reducing accuracy.</li>
-                <li>Built creator-data enrichment for niche, audience, brand, location and language; added deduplication, failure tracking and resumable backfills. Added contact extraction and search filters, keeping lookup private until authentication was available.</li>
+                <li>Build creator search over 100K+ profiles. Gemini 3.1 Pro summarises each creator's posts, including images and video, into niche, audience and style, and Gemini Embedding 2 vectors in Qdrant are merged with weighted reciprocal rank fusion.</li>
+                <li>Benchmarked four rerankers (BGE, Voyage, Qwen3 and an LLM reranker). A confidence check I added skips reranking on 34% of queries without reducing accuracy.</li>
+                <li>Built a labelled evaluation set of 79 campaign briefs (Recall@1, Recall@5, nDCG) that every change is measured against, and used Gemini Flash-Lite to turn brands, places and languages in a brief into ranking boosts.</li>
+                <li>Came fourth in a company-wide hackathon with something I built on my own.</li>
               </ul>
             </div>
           </li>
@@ -313,24 +323,10 @@
             <div class="timeline-content">
               <h3 class="timeline-role">AI Engineer Intern</h3>
               <ul>
-                <li>Built the backend for a voice AI app that connected speech-to-text, intent detection, and app actions across 60+ user flows.</li>
-                <li>Worked on real-time calling and messaging with WebSockets and Agora SDK, adding retries and heartbeat checks so the app handled weak networks better.</li>
-                <li>Built an MCP-based layer for connecting agents to services, with clear events and error handling across multiple backend services.</li>
-              </ul>
-            </div>
-          </li>
-
-          <li class="timeline-item reveal">
-            <div class="timeline-meta">
-              <time class="timeline-period">Jun — Aug 2025</time>
-              <span class="timeline-org">Zeru</span>
-            </div>
-            <div class="timeline-content">
-              <h3 class="timeline-role">AIML Engineer Intern</h3>
-              <ul>
-                <li>Built a Python data pipeline for bot detection across 5 blockchain protocols, with separate preprocessing steps for each protocol.</li>
-                <li>Added tracking for each transaction from ingestion to final label, making it easier to debug and audit the pipeline.</li>
-                <li>Added validation checks and clearer logs so pipeline failures were easier to catch and fix.</li>
+                <li>Owned the AI orchestration for HeiBuddy, a voice assistant: Whisper speech-to-text, LLM intent and entity extraction, and routing to the right service across 10+ workflows.</li>
+                <li>Cut end-to-end response time 5x, and kept real-time audio reliable over WebSockets and Agora with retries, backoff and heartbeats.</li>
+                <li>Used ClinicalBERT to map symptom descriptions to the right medical speciality for doctor booking.</li>
+                <li>Connected agents running on OpenAI and Claude models through MCP, with structured failure handling. Ran the live demo at launch.</li>
               </ul>
             </div>
           </li>
@@ -341,12 +337,27 @@
               <span class="timeline-org">PES University</span>
             </div>
             <div class="timeline-content">
-              <h3 class="timeline-role">Teaching Assistant — Computational Data Science</h3>
-              <p class="timeline-byline">Under <a href="https://scholar.google.com/citations?user=d6gtOwwAAAAJ&amp;hl=en&amp;oi=ao" target="_blank" rel="noopener noreferrer">Dr. Bhaskarjyothi Das</a></p>
+              <h3 class="timeline-role">Teaching Assistant, Advanced Data Analytics</h3>
+              <p class="timeline-byline">With <a href="https://scholar.google.com/citations?user=d6gtOwwAAAAJ&amp;hl=en&amp;oi=ao" target="_blank" rel="noopener noreferrer">Dr. Bhaskar Jyothi Das</a></p>
               <ul>
-                <li>Helped students with data science and ML work, including cleaning data, building features, choosing models, and evaluating results.</li>
+                <li>Wrote exercises and case studies for a 250-student course, and helped teams clean data, build features, choose models and evaluate results.</li>
                 <li>Reviewed student projects for data leakage, weak baselines, unclear metrics, and claims that were not supported by the results.</li>
-                <li>Mentored teams on project structure, debugging, and algorithm implementation; also helped keep grading consistent across 250 submissions.</li>
+                <li>Mentored teams on project structure, debugging and algorithm implementation, and helped keep grading consistent across 250 submissions.</li>
+              </ul>
+            </div>
+          </li>
+
+          <li class="timeline-item reveal">
+            <div class="timeline-meta">
+              <time class="timeline-period">Jun — Aug 2025</time>
+              <span class="timeline-org">Zeru</span>
+            </div>
+            <div class="timeline-content">
+              <h3 class="timeline-role">AI/ML Engineer Intern</h3>
+              <ul>
+                <li>Built bot-detection classifiers with scikit-learn and XGBoost, and explored neural and graph-based methods, over about 150K transactions from 4 blockchain protocols.</li>
+                <li>Built a modular Python pipeline (Pandas, NumPy) with separate preprocessing for each protocol.</li>
+                <li>Traced every transaction from ingestion to final label, with validation at each stage so failures could not go unnoticed.</li>
               </ul>
             </div>
           </li>
@@ -359,7 +370,7 @@
             <div class="timeline-content">
               <h3 class="timeline-role">Teaching Assistant</h3>
               <ul>
-                <li>Guided student teams building a blockchain-based learning platform, especially the link between smart contracts, the UI, and failure handling.</li>
+                <li>Guided student teams building a blockchain learning platform with NFT badges on the Polygon testnet, mostly on the seam between smart contracts, the UI and failure handling.</li>
               </ul>
             </div>
           </li>
@@ -372,9 +383,9 @@
             <div class="timeline-content">
               <h3 class="timeline-role">Engineer Intern</h3>
               <ul>
-                <li>Built a Python ETL system that turned EPA documents with different formats into clean, structured outputs.</li>
-                <li>Used ReAct and AutoGen for multi-step document processing, with checks and logs at each step to catch bad outputs early.</li>
-                <li>Worked with different teams to update parts of the pipeline without breaking later steps.</li>
+                <li>Built a Python ETL system that turns EPA documents in inconsistent formats into structured outputs, with one plugin per format.</li>
+                <li>Built multi-step LLM agent workflows with ReAct and AutoGen, with validation and logs at each step to catch bad outputs early.</li>
+                <li>Worked with other teams to update parts of the pipeline without breaking later steps.</li>
               </ul>
             </div>
           </li>
@@ -387,8 +398,8 @@
             <div class="timeline-content">
               <h3 class="timeline-role">Summer Intern</h3>
               <ul>
-                <li>Built a chatbot using Ollama and LlamaIndex with a RAG pipeline, so answers could be grounded in retrieved documents.</li>
-                <li>Compared different RAG pipeline setups to understand which worked better for different use cases.</li>
+                <li>Built a RAG chatbot with LlamaIndex and a local LLM through Ollama, so answers are grounded in retrieved documents.</li>
+                <li>Compared different RAG pipeline setups to see which worked better for different use cases.</li>
               </ul>
             </div>
           </li>
@@ -416,6 +427,8 @@
                 <li>Head of Sponsorship, Aatmatrisha '25</li>
                 <li>Head of Sponsorship, Chords '24</li>
                 <li>Head of Social Media, AIKYA</li>
+                <li>Guinness World Record</li>
+                <li>State-level Carrom and Yoga awardee</li>
               </ul>
             </div>
           </li>
