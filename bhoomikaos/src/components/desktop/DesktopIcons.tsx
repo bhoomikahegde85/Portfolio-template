@@ -56,6 +56,21 @@ export function DesktopIcons({ onDark }: { onDark: boolean }) {
     const c = cellPos(col, row);
     return { x: Math.max(8, c.x), y: c.y };
   };
+  /** If another icon already sits in the target cell, use the nearest free one. */
+  const freeCell = (id: string, target: { x: number; y: number }) => {
+    const taken = new Set(
+      ITEMS.map((it, i) => ({ it, p: snap(positions[it.id] ?? defaultPos(i)) }))
+        .filter(({ it }) => it.id !== id)
+        .map(({ p }) => `${p.x},${p.y}`),
+    );
+    if (!taken.has(`${target.x},${target.y}`)) return target;
+    for (let n = 0; n < rows * 8; n++) {
+      const c = cellPos(Math.floor(n / rows), n % rows);
+      const p = { x: Math.max(8, c.x), y: c.y };
+      if (!taken.has(`${p.x},${p.y}`)) return p;
+    }
+    return target;
+  };
   const posOf = (item: DesktopItem, i: number) => (drag?.id === item.id ? drag : snap(positions[item.id] ?? defaultPos(i)));
 
   const onItemPointerDown = (e: PointerEvent, item: DesktopItem, origin: { x: number; y: number }) => {
@@ -82,11 +97,20 @@ export function DesktopIcons({ onDark }: { onDark: boolean }) {
       moved.current = true;
       setDrag({ id: item.id, x: origin.x + dx, y: origin.y + dy });
     };
-    const onUp = (ev: globalThis.PointerEvent) => {
+    const cleanup = () => {
       el.removeEventListener("pointermove", onMove);
       el.removeEventListener("pointerup", onUp);
+      el.removeEventListener("pointercancel", onCancel);
+    };
+    const onCancel = () => {
+      cleanup();
+      moved.current = false;
+      setDrag(null);
+    };
+    const onUp = (ev: globalThis.PointerEvent) => {
+      cleanup();
       if (moved.current) {
-        setIconPosition(item.id, snap({ x: origin.x + ev.clientX - start.x, y: origin.y + ev.clientY - start.y }));
+        setIconPosition(item.id, freeCell(item.id, snap({ x: origin.x + ev.clientX - start.x, y: origin.y + ev.clientY - start.y })));
         lastClick.current = null;
       } else if (ev.pointerType !== "mouse") {
         item.open();
@@ -103,6 +127,7 @@ export function DesktopIcons({ onDark }: { onDark: boolean }) {
     };
     el.addEventListener("pointermove", onMove);
     el.addEventListener("pointerup", onUp);
+    el.addEventListener("pointercancel", onCancel);
   };
 
   // Rubber-band selection on the empty desktop.

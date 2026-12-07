@@ -65,3 +65,12 @@ describe("terminal", () => {
     expect(complete("cd Bey", []).value).toBe('cd "Beyond Work/"');
   });
 });
+
+describe("app ids", () => {
+  it("rejects inherited property names", async () => {
+    const { isAppId } = await import("@/lib/apps");
+    for (const bad of ["constructor", "__proto__", "toString", "hasOwnProperty"]) expect(isAppId(bad)).toBe(false);
+    expect(isAppId("finder")).toBe(true);
+    expect(runCommand("open constructor", []).lines[0].tone).toBe("error");
+  });
+});

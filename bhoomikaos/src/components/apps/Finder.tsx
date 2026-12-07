@@ -2,6 +2,7 @@
 
 import { ArrowUpDown, ChevronLeft, ChevronRight, Clock, FileText, Folder, Heart, LayoutGrid, List, UserRound, AppWindow, GraduationCap, FlaskConical, Briefcase, Code2, BookOpen, Award, Waypoints } from "lucide-react";
 import { useMemo, useState, type ReactNode } from "react";
+import { portfolio } from "@/data/portfolio";
 import { fileSystem, KIND_LABEL, resolvePath, walk, type FsFolder, type FsNode } from "@/lib/filesystem";
 import { runAction } from "@/lib/actions";
 import { APPS } from "@/lib/apps";
@@ -119,7 +120,7 @@ function FinderView({ focus }: { focus?: string }) {
         ))}
       </SidebarSection>
       <SidebarSection title="Documents">
-        <SidebarItem icon={<FileText size={15} />} label="Resume.pdf" onClick={() => runAction({ type: "pdf", title: "Resume.pdf", href: "/resume.pdf" })} />
+        <SidebarItem icon={<FileText size={15} />} label="Resume.pdf" onClick={() => runAction({ type: "pdf", title: "Resume.pdf", href: portfolio.profile.resume.href })} />
         <SidebarItem icon={SIDEBAR_ICONS.Publications} label="Publications" selected={!searching && path.join("/") === "Publications"} onClick={() => navigate(["Publications"])} />
       </SidebarSection>
       <SidebarSection title="Locations">

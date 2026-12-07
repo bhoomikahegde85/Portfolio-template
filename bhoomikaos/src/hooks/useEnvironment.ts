@@ -3,12 +3,19 @@
 import { useEffect, useState, useSyncExternalStore } from "react";
 import { usePreferences } from "@/store/preferences";
 
+const subscribers = new Map<string, (cb: () => void) => () => void>();
+
+/** One stable subscribe function per query, so listeners aren't re-attached every render. */
 function subscribeMedia(query: string) {
-  return (cb: () => void) => {
+  const cached = subscribers.get(query);
+  if (cached) return cached;
+  const fn = (cb: () => void) => {
     const mq = window.matchMedia(query);
     mq.addEventListener("change", cb);
     return () => mq.removeEventListener("change", cb);
   };
+  subscribers.set(query, fn);
+  return fn;
 }
 
 /** SSR-safe media query hook (server snapshot is `fallback`). */

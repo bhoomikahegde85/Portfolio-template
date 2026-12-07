@@ -208,16 +208,23 @@ function PageCanvas({ page, scale, thumb = false }: { page: PDFPageProxy; scale:
   useEffect(() => {
     if (thumb) return;
     let cancelled = false;
-    const container = textRef.current;
-    if (!container) return;
-    container.replaceChildren();
+    const host = textRef.current;
+    if (!host) return;
+    // Each run renders into its own child, which cleanup removes, so a stale
+    // render can never add spans to the current layer.
+    const container = document.createElement("div");
+    container.className = "textLayer";
+    container.style.setProperty("--total-scale-factor", String(scale));
+    host.appendChild(container);
+    let layer: { cancel: () => void } | null = null;
     const vp = page.getViewport({ scale });
     (async () => {
       const lib = await loadPdfJs();
       const content = await page.getTextContent();
       if (cancelled) return;
-      const layer = new lib.TextLayer({ textContentSource: content, container, viewport: vp });
-      await layer.render().catch(() => {});
+      const tl = new lib.TextLayer({ textContentSource: content, container, viewport: vp });
+      layer = tl;
+      await tl.render().catch(() => {});
       const annots = await page.getAnnotations();
       if (cancelled) return;
       setLinks(
@@ -232,6 +239,8 @@ function PageCanvas({ page, scale, thumb = false }: { page: PDFPageProxy; scale:
     })();
     return () => {
       cancelled = true;
+      layer?.cancel();
+      container.remove();
     };
   }, [page, scale, thumb]);
 
@@ -240,7 +249,7 @@ function PageCanvas({ page, scale, thumb = false }: { page: PDFPageProxy; scale:
       <canvas ref={canvasRef} className="block" style={{ width: viewport.width, height: viewport.height }} aria-hidden={thumb || undefined} />
       {!thumb && (
         <>
-          <div ref={textRef} className="textLayer" style={{ ["--total-scale-factor" as string]: scale }} />
+          <div ref={textRef} className="absolute inset-0" />
           {links.map((l, i) => (
             <a
               key={i}

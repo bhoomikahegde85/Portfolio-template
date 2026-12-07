@@ -182,4 +182,4 @@ export const APPS: Record<AppId, AppMeta> = {
 
 export const DOCK_APPS: AppId[] = (Object.keys(APPS) as AppId[]).filter((id) => APPS[id].inDock);
 
-export const isAppId = (value: string): value is AppId => value in APPS;
+export const isAppId = (value: string): value is AppId => Object.hasOwn(APPS, value);

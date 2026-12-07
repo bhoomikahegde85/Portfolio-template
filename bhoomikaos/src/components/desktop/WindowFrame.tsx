@@ -4,7 +4,7 @@ import { motion } from "framer-motion";
 import { createContext, useContext, useEffect, useRef, useState, type KeyboardEvent, type PointerEvent, type ReactNode } from "react";
 import { APPS, type AppId, type WindowChrome } from "@/lib/apps";
 import { SPRING_WINDOW } from "@/lib/motion";
-import { useWindows, type Bounds, type WindowState } from "@/store/windows";
+import { MENU_BAR_HEIGHT, useWindows, type Bounds, type WindowState } from "@/store/windows";
 import { cx } from "@/components/ui/primitives";
 import { useReducedMotion } from "@/hooks/useEnvironment";
 
@@ -115,7 +115,7 @@ export function WindowFrame({ win, children }: { win: WindowState; children: Rea
     if (e.button !== 0) return;
     if (mode === "move") {
       const target = e.target as HTMLElement;
-      if (chrome !== "titlebar" && !target.closest("[data-drag-region]")) return;
+      if (!target.closest("[data-drag-region]")) return;
       if (target.closest(INTERACTIVE)) return;
     }
     e.preventDefault();
@@ -145,13 +145,16 @@ export function WindowFrame({ win, children }: { win: WindowState; children: Rea
         const b = { ...origin };
         if (mode.includes("e")) b.w = Math.max(min.w, origin.w + dx);
         if (mode.includes("s")) b.h = Math.max(min.h, origin.h + dy);
+        // Left/top edges: clamp the moving edge first, then size from the fixed opposite edge.
         if (mode.includes("w")) {
-          b.w = Math.max(min.w, origin.w - dx);
-          b.x = origin.x + (origin.w - b.w);
+          const right = origin.x + origin.w;
+          b.x = Math.min(Math.max(origin.x + dx, 8), right - min.w);
+          b.w = right - b.x;
         }
         if (mode.includes("n")) {
-          b.h = Math.max(min.h, origin.h - dy);
-          b.y = origin.y + (origin.h - b.h);
+          const bottom = origin.y + origin.h;
+          b.y = Math.min(Math.max(origin.y + dy, MENU_BAR_HEIGHT + 4), bottom - min.h);
+          b.h = bottom - b.y;
         }
         setBounds(win.id, b);
       });
@@ -249,6 +252,7 @@ export function WindowFrame({ win, children }: { win: WindowState; children: Rea
       <WindowContextProvider value={{ id: win.id, focused: isFocused, chrome, compact: false }}>
         {chrome === "titlebar" ? (
           <div
+            data-drag-region
             className={cx(
               "relative flex shrink-0 select-none items-center border-b border-line px-3",
               isFocused ? "bg-[var(--titlebar)]" : "bg-[var(--titlebar-inactive)]",

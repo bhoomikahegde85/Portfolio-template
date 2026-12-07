@@ -134,6 +134,8 @@ export function BhoomikaOS() {
       }
 
       if (e.altKey && !e.metaKey && !e.ctrlKey) {
+        // Option/Alt types characters (e.g. @ on some layouts): never hijack it in a text field.
+        if (isTyping(e.target)) return;
         const focused = wm.focusedId;
         const digit = /^Digit(\d)$/.exec(e.code);
         if (digit) {
@@ -157,7 +159,7 @@ export function BhoomikaOS() {
           ArrowUp: () => ui.setMissionControl(!ui.missionControlOpen),
         };
         const h = handlers[e.code];
-        if (h && !(isTyping(e.target) && e.code.startsWith("Arrow"))) {
+        if (h) {
           e.preventDefault();
           h();
         }

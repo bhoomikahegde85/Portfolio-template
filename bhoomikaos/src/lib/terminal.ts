@@ -235,7 +235,7 @@ export function runCommand(input: string, cwd: string[], history: string[] = [])
       if (!arg) return res([L("usage: open <file | folder | app>", "muted")]);
       const appGuess = arg.toLowerCase().replace(/\s+/g, "");
       const appAliases: Record<string, AppId> = { lab: "research", researchlab: "research", aboutme: "about", cv: "preview" };
-      const appId = isAppId(appGuess) ? appGuess : appAliases[appGuess];
+      const appId = isAppId(appGuess) ? appGuess : Object.hasOwn(appAliases, appGuess) ? appAliases[appGuess] : undefined;
       // A bare app name opens the app; paths (or names with "/") open files and folders.
       if (appId && appId !== "preview" && !arg.includes("/")) {
         return res([L(`Opening ${APPS[appId].title}…`, "success")], [{ type: "open-app", app: appId }]);
@@ -334,7 +334,7 @@ export function complete(input: string, cwd: string[]): { value: string; options
 
   const cmd = tokens[0].toLowerCase();
   // Locate the raw last token so quoted paths are replaced correctly.
-  const re = /"[^"]*"|'[^']*'|\S+/g;
+  const re = /"[^"]*"?|'[^']*'?|\S+/g;
   let last: RegExpExecArray | null = null;
   let m: RegExpExecArray | null;
   while ((m = re.exec(input))) last = m;
