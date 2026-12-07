@@ -1,5 +1,4 @@
 import type { NextConfig } from "next";
-import { portfolio } from "./src/data/portfolio";
 
 const nextConfig: NextConfig = {
   cacheComponents: true,
@@ -15,9 +14,22 @@ const nextConfig: NextConfig = {
       },
     },
   },
-  // Recruiter Mode lives on the classic portfolio; keep old /recruiter links working.
+  // The classic one-page portfolio lives in public/recruiter and is Recruiter Mode.
+  async rewrites() {
+    return [
+      { source: "/recruiter", destination: "/recruiter/index.html" },
+      { source: "/recruiter/research", destination: "/recruiter/research.html" },
+    ];
+  },
+  // Old classic-site URLs keep working.
   async redirects() {
-    return [{ source: "/recruiter", destination: portfolio.profile.recruiterUrl, permanent: false }];
+    return [
+      { source: "/research", destination: "/recruiter/research", permanent: true },
+      { source: "/research.html", destination: "/recruiter/research", permanent: true },
+      { source: "/assets/resume.pdf", destination: "/resume.pdf", permanent: true },
+      { source: "/assets/manuscript.pdf", destination: "/canine-eeg-manuscript.pdf", permanent: true },
+      { source: "/assets/profile.jpg", destination: "/profile.jpg", permanent: true },
+    ];
   },
   async headers() {
     return [

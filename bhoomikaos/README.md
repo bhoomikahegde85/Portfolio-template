@@ -1,6 +1,6 @@
 # BhoomikaOS
 
-An interactive portfolio for **Bhoomika R Hegde**, Machine Learning Engineer and Researcher. It looks and behaves like a macOS desktop: menu bar, dock with magnification, native-style windows, Finder, Spotlight, Control Centre, Mission Control, Launchpad and a simulated terminal. **Recruiter Mode** opens the classic one-page portfolio at bhoomikahegde.com in a new tab. Change `profile.recruiterUrl` in `portfolio.ts` to point it elsewhere. `/recruiter` redirects there too.
+An interactive portfolio for **Bhoomika R Hegde**, Machine Learning Engineer and Researcher. It looks and behaves like a macOS desktop: menu bar, dock with magnification, native-style windows, Finder, Spotlight, Control Centre, Mission Control, Launchpad and a simulated terminal. **Recruiter Mode** opens the classic one-page portfolio at `/recruiter`. Its files live in `public/recruiter/`, and the canine EEG case study is at `/recruiter/research`.
 
 Stack: Next.js 16 (App Router), TypeScript, Tailwind CSS v4, Framer Motion, Zustand and Lucide (for small UI glyphs only). Type uses the native system font stack (SF Pro on Apple devices), so no web fonts are downloaded. The site uses no paid services, analytics or cookies.
 
@@ -59,7 +59,7 @@ You don't need to change any components when the content changes.
 
 ### Deep links
 
-- `/recruiter` redirects to `profile.recruiterUrl` (the classic portfolio)
+- `/recruiter` is the classic one-page portfolio, and `/recruiter/research` is the EEG case study
 - `/?open=research&focus=canine-eeg`: opens an app on a specific item. App ids are listed in `src/lib/apps.ts`.
 
 ---
@@ -121,11 +121,10 @@ src/lib/actions.ts        Shared side effects (open, download, theme, recruiter,
 ## Deploy to Vercel
 
 1. Push the repository to GitHub. If it isn't already, connect it in Vercel.
-2. **New Project → Import**, then set **Root Directory** to `bhoomikaos`. The framework is detected as Next.js.
+2. In the Vercel project for bhoomikahegde.com, set **Root Directory** to `bhoomikaos` and **Framework** to Next.js. The desktop is served at `/` and the classic site at `/recruiter`.
 3. Optional: set the `NEXT_PUBLIC_SITE_URL` environment variable (for example `https://bhoomikahegde.com`). The canonical URLs, the sitemap and Open Graph use it.
 4. Deploy. Security headers are set in `next.config.ts`. `X-Frame-Options` is `SAMEORIGIN` so the built-in PDF viewer can show the resume.
 
-> The current live site is the static site in the repository root (with its own `vercel.json`). Deploying BhoomikaOS to the same domain replaces it, so try it on a preview URL first.
 
 ---
 

@@ -87,16 +87,16 @@ export const portfolio: Portfolio = {
       {
         id: "website",
         kind: "website",
-        label: "Website",
-        href: "https://bhoomikahegde.com",
-        handle: "bhoomikahegde.com",
+        label: "One-page portfolio",
+        href: "https://bhoomikahegde.com/recruiter",
+        handle: "bhoomikahegde.com/recruiter",
       },
     ],
     resume: { href: "/resume.pdf", fileName: "Bhoomika-R-Hegde-Resume.pdf", updated: "Dec 2026" },
     availability: { show: true, label: "Open to collaborations & research chats" },
     siteUrl: process.env.NEXT_PUBLIC_SITE_URL ?? "https://bhoomikahegde.com",
-    /** Where "Recruiter Mode" goes: the classic one-page portfolio. */
-    recruiterUrl: "https://bhoomikahegde.com",
+    /** Where "Recruiter Mode" goes: the classic one-page portfolio, served at /recruiter. */
+    recruiterUrl: "/recruiter",
   },
 
   experience: [
@@ -396,7 +396,7 @@ export const portfolio: Portfolio = {
       technologies: ["Python", "MNE", "scikit-learn", "Logistic regression", "Permutation testing"],
       links: [
         { label: "Manuscript (PDF)", href: "/canine-eeg-manuscript.pdf", kind: "pdf" },
-        { label: "Case study", href: "https://bhoomikahegde.com/research", kind: "page" },
+        { label: "Case study", href: "/recruiter/research", kind: "page" },
         {
           label: "Figshare dataset",
           href: "https://figshare.com/articles/dataset/EEG_data_of_experiment_in_paper_manuscript_titled_Event-related_potentials_reveal_limited_readiness_to_access_phonetic_details_during_word_processing_in_dogs_Authors_Magyari_L_Husz_r_Zs_Turz_A_Andics_A/9807758/1",
@@ -543,7 +543,7 @@ export const portfolio: Portfolio = {
       ],
       links: [
         { label: "Manuscript (PDF)", href: "/canine-eeg-manuscript.pdf" },
-        { label: "Case study", href: "https://bhoomikahegde.com/research" },
+        { label: "Case study", href: "/recruiter/research" },
       ],
       relatedResearch: "canine-eeg",
     },

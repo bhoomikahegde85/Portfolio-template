@@ -130,7 +130,7 @@ function ProjectPane({ p }: { p: Project }) {
 
           <div className="mt-7 flex flex-wrap gap-2">
             {p.links.map((l) =>
-              l.href.startsWith("/") ? (
+              l.href.startsWith("/") && l.href.endsWith(".pdf") ? (
                 <PushButton key={l.href} onClick={() => runAction({ type: "pdf", title: l.label, href: l.href })}>
                   {l.label}
                 </PushButton>
