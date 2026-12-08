@@ -1,24 +1,51 @@
 "use client";
 
 import { forwardRef, useCallback, useEffect, useImperativeHandle, useRef, useState } from "react";
-import type { PDFDocumentProxy, PDFPageProxy } from "pdfjs-dist";
+import type { PDFDocumentProxy, PDFPageProxy } from "pdfjs-dist/legacy/build/pdf.mjs";
 
 /**
  * Renders a PDF in-page with pdf.js, so it shows the same in every browser
  * (including Chrome set to "download PDFs instead of opening them").
  * Each page gets a crisp canvas, a selectable text layer and clickable links.
+ *
+ * Uses the pdf.js *legacy* build: the modern build calls very new JS APIs
+ * (Map.prototype.getOrInsertComputed, Promise.try, the Iterator global, ...)
+ * without polyfills, which iOS Safari and in-app WebViews lack. There
+ * page.render() threw synchronously inside an effect and took the whole app
+ * down to the error boundary.
  */
 
-type PdfJs = typeof import("pdfjs-dist");
+type PdfJs = typeof import("pdfjs-dist/legacy/build/pdf.mjs");
 let pdfjsPromise: Promise<PdfJs> | null = null;
 
 function loadPdfJs(): Promise<PdfJs> {
-  pdfjsPromise ??= import("pdfjs-dist").then((lib) => {
-    lib.GlobalWorkerOptions.workerSrc = new URL("pdfjs-dist/build/pdf.worker.min.mjs", import.meta.url).toString();
-    return lib;
+  pdfjsPromise ??= import("./pdfPolyfills")
+    .then(() => import("pdfjs-dist/legacy/build/pdf.mjs"))
+    .then((lib) => {
+      // Fallback only: normally each document gets its own polyfilled worker (startWorker).
+      lib.GlobalWorkerOptions.workerSrc = new URL("pdfjs-dist/legacy/build/pdf.worker.min.mjs", import.meta.url).toString();
+      return lib;
+    });
+  pdfjsPromise.catch(() => {
+    pdfjsPromise = null; // let a later open retry, e.g. after a network blip
   });
   return pdfjsPromise;
 }
+
+/** A module worker running ./pdf.worker.ts (polyfills + legacy worker), or null if it can't start. */
+function startWorker(): Worker | null {
+  try {
+    return new Worker(new URL("./pdf.worker.ts", import.meta.url), { type: "module" });
+  } catch {
+    return null;
+  }
+}
+
+/** iOS refuses canvases over ~16.7M pixels and caps total canvas memory; stay well under. */
+const MAX_CANVAS_PIXELS = 8_000_000;
+
+/** Give up and show the open/download links if the document hasn't loaded by then. */
+const LOAD_TIMEOUT_MS = 20_000;
 
 export interface PdfViewerHandle {
   scrollToPage: (n: number) => void;
@@ -50,16 +77,36 @@ export const PdfViewer = forwardRef<PdfViewerHandle, Props>(function PdfViewer(
   const scroller = useRef<HTMLDivElement>(null);
   const pageRefs = useRef<(HTMLDivElement | null)[]>([]);
 
+  const fail = useCallback(() => {
+    setFailed(true);
+    onError?.();
+  }, [onError]);
+
   // Load the document once per href.
   useEffect(() => {
     let alive = true;
     let task: { destroy: () => Promise<void> } | null = null;
+    let port: Worker | null = null;
+    let pdfWorker: { destroy: () => void } | null = null;
+    let timer: ReturnType<typeof setTimeout> | undefined;
     (async () => {
       try {
         const lib = await loadPdfJs();
-        const loadingTask = lib.getDocument({ url: href });
+        if (!alive) return;
+        port = startWorker();
+        const worker = port ? lib.PDFWorker.create({ port }) : undefined;
+        pdfWorker = worker ?? null;
+        const loadingTask = lib.getDocument({ url: href, worker });
         task = loadingTask;
-        const loaded = await loadingTask.promise;
+        // A worker that fails to load or parse only fires an "error" event, and
+        // pdf.js would then wait forever, so watch for that and add a time limit.
+        const stalled = new Promise<never>((_, reject) => {
+          port?.addEventListener("error", () => reject(new Error("PDF worker failed to start")));
+          port?.addEventListener("messageerror", () => reject(new Error("PDF worker message error")));
+          timer = setTimeout(() => reject(new Error("PDF load timed out")), LOAD_TIMEOUT_MS);
+        });
+        const loaded = await Promise.race([loadingTask.promise, stalled]);
+        clearTimeout(timer);
         const list = await Promise.all(Array.from({ length: loaded.numPages }, (_, i) => loaded!.getPage(i + 1)));
         if (!alive) return;
         setDoc(loaded);
@@ -74,7 +121,12 @@ export const PdfViewer = forwardRef<PdfViewerHandle, Props>(function PdfViewer(
     })();
     return () => {
       alive = false;
-      void task?.destroy();
+      clearTimeout(timer);
+      const done = task?.destroy() ?? Promise.resolve();
+      void done.catch(() => {}).finally(() => {
+        pdfWorker?.destroy();
+        port?.terminate();
+      });
     };
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [href]);
@@ -124,7 +176,10 @@ export const PdfViewer = forwardRef<PdfViewerHandle, Props>(function PdfViewer(
       <div className="flex h-full flex-col items-center justify-center gap-2 p-6 text-center text-[13px] text-muted">
         <p>Couldn&apos;t display this PDF here.</p>
         <a href={href} target="_blank" rel="noopener noreferrer" className="text-accent hover:underline">
-          Open it in a new tab
+          Open the PDF
+        </a>
+        <a href={href} download className="text-accent hover:underline">
+          Download it
         </a>
       </div>
     );
@@ -150,7 +205,7 @@ export const PdfViewer = forwardRef<PdfViewerHandle, Props>(function PdfViewer(
                   className="flex w-full flex-col items-center gap-1"
                 >
                   <span className={current === i + 1 ? "rounded-[3px] ring-[3px] ring-[var(--accent)]" : "rounded-[3px] ring-1 ring-black/10"}>
-                    <PageCanvas page={pg} scale={96 / pg.getViewport({ scale: 1 }).width} thumb />
+                    <PageCanvas page={pg} scale={96 / pg.getViewport({ scale: 1 }).width} thumb onFail={fail} />
                   </span>
                   <span className="text-[11px] text-faint tabular-nums">{i + 1}</span>
                 </button>
@@ -174,7 +229,7 @@ export const PdfViewer = forwardRef<PdfViewerHandle, Props>(function PdfViewer(
                 }}
                 className="bg-white shadow-[0_0_0_0.5px_rgba(0,0,0,0.25),0_4px_18px_rgba(0,0,0,0.22)]"
               >
-                <PageCanvas page={pg} scale={scale} />
+                <PageCanvas page={pg} scale={scale} onFail={fail} />
               </div>
             ))}
           </div>
@@ -185,7 +240,17 @@ export const PdfViewer = forwardRef<PdfViewerHandle, Props>(function PdfViewer(
 });
 
 /** One page: canvas + (for full pages) text layer and link overlay. */
-function PageCanvas({ page, scale, thumb = false }: { page: PDFPageProxy; scale: number; thumb?: boolean }) {
+function PageCanvas({
+  page,
+  scale,
+  thumb = false,
+  onFail,
+}: {
+  page: PDFPageProxy;
+  scale: number;
+  thumb?: boolean;
+  onFail: () => void;
+}) {
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const textRef = useRef<HTMLDivElement>(null);
   const [links, setLinks] = useState<{ url: string; left: number; top: number; width: number; height: number }[]>([]);
@@ -194,16 +259,40 @@ function PageCanvas({ page, scale, thumb = false }: { page: PDFPageProxy; scale:
   useEffect(() => {
     const canvas = canvasRef.current;
     if (!canvas) return;
-    const dpr = Math.min(window.devicePixelRatio || 1, 3);
+    const css = page.getViewport({ scale });
+    // Backing-store scale: device pixels, but never past the canvas pixel budget.
+    const budget = Math.sqrt(MAX_CANVAS_PIXELS / Math.max(1, css.width * css.height));
+    const dpr = Math.max(0.5, Math.min(window.devicePixelRatio || 1, 3, budget));
     const vp = page.getViewport({ scale: scale * dpr });
     canvas.width = Math.floor(vp.width);
     canvas.height = Math.floor(vp.height);
-    const ctx = canvas.getContext("2d");
-    if (!ctx) return;
-    const task = page.render({ canvasContext: ctx, canvas, viewport: vp });
-    task.promise.catch(() => {});
-    return () => task.cancel();
-  }, [page, scale]);
+    let task: { promise: Promise<void>; cancel: () => void } | null = null;
+    try {
+      const ctx = canvas.getContext("2d");
+      if (!ctx) throw new Error("No 2D canvas context");
+      task = page.render({ canvasContext: ctx, canvas, viewport: vp });
+      task.promise.catch((e: unknown) => {
+        if ((e as { name?: string } | null)?.name !== "RenderingCancelledException") onFail();
+      });
+    } catch {
+      // A synchronous throw here would otherwise reach the app error boundary.
+      onFail();
+    }
+    return () => {
+      task?.cancel();
+    };
+  }, [page, scale, onFail]);
+
+  // Free the backing store on unmount: iOS caps total canvas memory per page.
+  useEffect(() => {
+    const canvas = canvasRef.current;
+    return () => {
+      if (canvas) {
+        canvas.width = 0;
+        canvas.height = 0;
+      }
+    };
+  }, []);
 
   useEffect(() => {
     if (thumb) return;
@@ -218,7 +307,7 @@ function PageCanvas({ page, scale, thumb = false }: { page: PDFPageProxy; scale:
     host.appendChild(container);
     let layer: { cancel: () => void } | null = null;
     const vp = page.getViewport({ scale });
-    (async () => {
+    void (async () => {
       const lib = await loadPdfJs();
       const content = await page.getTextContent();
       if (cancelled) return;
@@ -236,7 +325,9 @@ function PageCanvas({ page, scale, thumb = false }: { page: PDFPageProxy; scale:
             return { url: a.url, left: Math.min(x1, x2), top: Math.min(y1, y2), width: Math.abs(x2 - x1), height: Math.abs(y2 - y1) };
           }),
       );
-    })();
+    })().catch(() => {
+      // Text selection and links are extras; the page image is already drawn.
+    });
     return () => {
       cancelled = true;
       layer?.cancel();

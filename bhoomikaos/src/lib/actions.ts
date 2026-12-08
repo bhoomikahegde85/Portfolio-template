@@ -14,8 +14,9 @@ import type { CommandId, SearchAction } from "./search";
 
 /** Recruiter Mode is the classic one-page portfolio, opened in a new tab. */
 export function goToRecruiterMode() {
-  window.open(portfolio.profile.recruiterUrl, "_blank", "noopener,noreferrer");
+  openExternal(portfolio.profile.recruiterUrl);
 }
+
 
 export function downloadResume() {
   const { href, fileName } = portfolio.profile.resume;
@@ -34,9 +35,16 @@ export function openResume() {
 
 export async function copyText(text: string, label = "Copied to clipboard"): Promise<boolean> {
   try {
+    let copied = false;
     if (navigator.clipboard?.writeText) {
-      await navigator.clipboard.writeText(text);
-    } else {
+      try {
+        await navigator.clipboard.writeText(text);
+        copied = true;
+      } catch {
+        // In-app browsers can expose the API but reject the call.
+      }
+    }
+    if (!copied) {
       const ta = document.createElement("textarea");
       ta.value = text;
       ta.setAttribute("readonly", "");
@@ -44,6 +52,7 @@ export async function copyText(text: string, label = "Copied to clipboard"): Pro
       ta.style.opacity = "0";
       document.body.appendChild(ta);
       ta.select();
+      ta.setSelectionRange(0, text.length);
       document.execCommand("copy");
       ta.remove();
     }
@@ -75,7 +84,14 @@ export function openExternal(href: string) {
     window.location.href = href;
     return;
   }
-  window.open(href, "_blank", "noopener,noreferrer");
+  // In-app browsers (WhatsApp, Instagram) often block new windows, so fall
+  // back to navigating the current tab.
+  const w = window.open(href, "_blank");
+  if (w) {
+    w.opener = null;
+  } else {
+    window.location.href = href;
+  }
 }
 
 export function runCommand(command: CommandId) {

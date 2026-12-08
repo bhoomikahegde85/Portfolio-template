@@ -43,6 +43,9 @@ class AppErrorBoundary extends Component<{ children: ReactNode }, { failed: bool
   static getDerivedStateFromError() {
     return { failed: true };
   }
+  componentDidCatch(error: unknown) {
+    console.error("[BhoomikaOS] app crashed:", error);
+  }
   render() {
     if (this.state.failed) {
       return (
