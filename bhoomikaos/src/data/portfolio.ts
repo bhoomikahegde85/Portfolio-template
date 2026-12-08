@@ -746,12 +746,12 @@ export const portfolio: Portfolio = {
       kicker: "Campus & community",
       body: [
         "At PES I spent a lot of time on the people side of things, mostly raising money.",
-        "As Head of Sponsorship for Aatmatrisha '25, the college's flagship fest, I led a team of 300 people and raised about ₹15 lakh in total, the highest in the fest's history. Sponsors included PhysicsWallah, Aditya Birla, Aditya Birla Real Estate, Philips and The Belgian Waffle Co., among many others.",
+        "As Head of Sponsorship for Aatmatrisha '25, the college's flagship fest, I led a team of 300 people and raised ₹15 lakhs in total, the highest in the fest's history. Sponsors included PhysicsWallah, Aditya Birla, Aditya Birla Real Estate, Philips and The Belgian Waffle Co., among many others.",
         "A year earlier I was Head of Sponsorship for Chords '24, the flagship event of Ninaada, the music club. I led a group of 50 people and raised ₹1 lakh, the highest Chords had raised up to that year.",
         "I also headed the social media team for AIKYA, a student community, and we grew its followers 2.5x.",
       ],
       items: [
-        "Head of Sponsorship, Aatmatrisha '25: about ₹15 lakh raised with a 300-person team",
+        "Head of Sponsorship, Aatmatrisha '25: ₹15 lakhs raised with a 300-person team",
         "Head of Sponsorship, Chords '24: ₹1 lakh raised with a 50-person team",
         "Head of Social Media, AIKYA: followers grew 2.5x",
       ],
