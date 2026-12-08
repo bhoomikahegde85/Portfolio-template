@@ -141,7 +141,7 @@ export default function Calendar(/* eslint-disable-line @typescript-eslint/no-un
   return (
     <SplitView sidebar={sidebar} sidebarWidth={250} showSidebar={!compact}>
       <Toolbar
-        title={view === "month" ? `${LONG_MONTHS[cursor.m]} ${cursor.y}` : String(cursor.y)}
+        title={view === "month" ? `${(compact ? MONTHS : LONG_MONTHS)[cursor.m]} ${cursor.y}` : String(cursor.y)}
         leading={
           <div className="flex items-center">
             <ToolbarButton label="Previous" onClick={() => shift(-1)}>

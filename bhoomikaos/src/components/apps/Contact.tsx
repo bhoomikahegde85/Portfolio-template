@@ -55,8 +55,8 @@ export default function Contact() {
     {
       label: "email",
       value: (
-        <span className="flex items-center gap-2">
-          <a href={`mailto:${profile.email}`} className="text-accent hover:underline">
+        <span className="flex min-w-0 items-center gap-2">
+          <a href={`mailto:${profile.email}`} className="min-w-0 break-all text-accent hover:underline">
             {profile.email}
           </a>
           <button
@@ -68,7 +68,7 @@ export default function Contact() {
                 setTimeout(() => setCopied(false), 1600);
               }
             }}
-            className="flex h-5 w-5 items-center justify-center rounded text-faint hover:bg-hover hover:text-ink"
+            className="flex h-5 w-5 shrink-0 items-center justify-center rounded text-faint hover:bg-hover hover:text-ink"
           >
             {copied ? <Check size={13} aria-hidden="true" /> : <Copy size={13} aria-hidden="true" />}
           </button>
@@ -80,8 +80,8 @@ export default function Contact() {
       .map((l) => ({
         label: l.label.toLowerCase(),
         value: (
-          <a href={l.href} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1.5 text-accent hover:underline">
-            <LinkIcon kind={l.kind} size={13} /> {l.handle ?? l.href}
+          <a href={l.href} target="_blank" rel="noopener noreferrer" className="inline-flex min-w-0 max-w-full items-center gap-1.5 text-accent hover:underline">
+            <LinkIcon kind={l.kind} size={13} /> <span className="min-w-0 break-all">{l.handle ?? l.href}</span>
           </a>
         ),
       })),
@@ -91,9 +91,9 @@ export default function Contact() {
 
   return (
     <SplitView sidebar={sidebar} sidebarWidth={200} showSidebar={!compact}>
-      <Toolbar />
-      <div className="scroll-area min-h-0 flex-1 overflow-y-auto bg-window">
-        <div className="mx-auto max-w-[520px] px-6 pb-8 pt-4">
+      {!compact && <Toolbar />}
+      <div className="scroll-area min-h-0 flex-1 overflow-x-hidden overflow-y-auto bg-window">
+        <div className={`mx-auto max-w-[520px] pb-8 pt-4 ${compact ? "px-4" : "px-6"}`}>
           <div className="flex items-center gap-4">
             {profile.photo ? (
               <Image src={profile.photo} alt={`Portrait of ${profile.name}`} width={84} height={84} className="h-[84px] w-[84px] rounded-full object-cover shadow-[0_0_0_0.5px_rgba(0,0,0,0.2)]" />
@@ -117,7 +117,7 @@ export default function Contact() {
 
           <dl className="mt-5 border-t border-line pt-3 text-[13px]">
             {fields.map((f) => (
-              <div key={f.label} className="grid grid-cols-[84px_1fr] gap-3 py-[5px]">
+              <div key={f.label} className="grid grid-cols-[72px_minmax(0,1fr)] gap-3 py-[5px]">
                 <dt className="text-right text-faint">{f.label}</dt>
                 <dd className="min-w-0 break-words">{f.value}</dd>
               </div>

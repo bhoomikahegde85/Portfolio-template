@@ -3,6 +3,7 @@
 import { ChevronLeft, ChevronRight, Download, ExternalLink, PanelLeft, ZoomIn, ZoomOut } from "lucide-react";
 import { useCallback, useRef, useState } from "react";
 import { portfolio } from "@/data/portfolio";
+import { openExternal } from "@/lib/actions";
 import { PushLink, ToolbarButton } from "@/components/ui/AppLayout";
 import { useWindowContext } from "@/components/desktop/WindowFrame";
 import type { AppProps } from "@/components/desktop/AppContent";
@@ -40,7 +41,7 @@ function PreviewView({ title, href }: { title: string; href: string }) {
 
   return (
     <div className="flex h-full flex-col">
-      <div className="flex h-[38px] shrink-0 items-center gap-1 border-b border-line bg-[var(--titlebar)] px-2">
+      <div className={`flex ${compact ? "h-11" : "h-[38px]"} min-w-0 shrink-0 items-center gap-1 border-b border-line bg-[var(--titlebar)] px-2`}>
         {!compact && (
           <ToolbarButton label="Toggle page thumbnails" pressed={thumbs} onClick={() => setThumbs((t) => !t)}>
             <PanelLeft size={15} />
@@ -49,16 +50,18 @@ function PreviewView({ title, href }: { title: string; href: string }) {
         <ToolbarButton label="Previous page" disabled={page <= 1} onClick={() => go(page - 1)}>
           <ChevronLeft size={16} />
         </ToolbarButton>
-        <span className="min-w-[74px] text-center text-[12px] tabular-nums text-muted" aria-live="polite">
-          {pages ? `Page ${page} of ${pages}` : "Loading…"}
+        <span className={`${compact ? "min-w-[44px]" : "min-w-[74px]"} text-center text-[12px] tabular-nums text-muted`} aria-live="polite">
+          {pages ? (compact ? `${page} / ${pages}` : `Page ${page} of ${pages}`) : "Loading…"}
         </span>
         <ToolbarButton label="Next page" disabled={!pages || page >= pages} onClick={() => go(page + 1)}>
           <ChevronRight size={16} />
         </ToolbarButton>
         <span className="mx-1 h-4 w-px bg-[var(--line-strong)]" aria-hidden="true" />
-        <ToolbarButton label="Zoom out" disabled={scale <= STEPS[0] + 0.01} onClick={() => step(-1)}>
-          <ZoomOut size={15} />
-        </ToolbarButton>
+        {!compact && (
+          <ToolbarButton label="Zoom out" disabled={scale <= STEPS[0] + 0.01} onClick={() => step(-1)}>
+            <ZoomOut size={15} />
+          </ToolbarButton>
+        )}
         <button
           type="button"
           onClick={() => setZoom(zoom === "fit" ? 1 : "fit")}
@@ -67,11 +70,13 @@ function PreviewView({ title, href }: { title: string; href: string }) {
         >
           {zoom === "fit" ? "Fit" : `${Math.round(scale * 100)}%`}
         </button>
-        <ToolbarButton label="Zoom in" disabled={scale >= STEPS[STEPS.length - 1] - 0.01} onClick={() => step(1)}>
-          <ZoomIn size={15} />
-        </ToolbarButton>
+        {!compact && (
+          <ToolbarButton label="Zoom in" disabled={scale >= STEPS[STEPS.length - 1] - 0.01} onClick={() => step(1)}>
+            <ZoomIn size={15} />
+          </ToolbarButton>
+        )}
         <div className="flex-1" />
-        <ToolbarButton label="Open in new tab" onClick={() => window.open(href, "_blank", "noopener,noreferrer")}>
+        <ToolbarButton label="Open in new tab" onClick={() => openExternal(href)}>
           <ExternalLink size={15} />
         </ToolbarButton>
         <PushLink href={href} download={fileName} primary className="ml-1">

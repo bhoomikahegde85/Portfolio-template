@@ -8,7 +8,7 @@ import { usePreferences } from "@/store/preferences";
 import { isDarkWallpaper, wantsLightLabels } from "@/lib/wallpapers";
 import { useUI } from "@/store/ui";
 import { useWindows } from "@/store/windows";
-import { useIsMobile, useMounted, useReducedMotion, useSystemDark } from "@/hooks/useEnvironment";
+import { MOBILE_QUERY, useIsMobile, useMounted, useReducedMotion, useSystemDark } from "@/hooks/useEnvironment";
 import { MenuBar } from "./MenuBar";
 import { Dock } from "./Dock";
 import { DesktopIcons } from "./DesktopIcons";
@@ -46,6 +46,23 @@ function useAppearance() {
     c.toggle("reduce-motion", motion === "reduced");
     c.toggle("force-motion", motion === "full");
   }, [dark, motion, wallpaper]);
+}
+
+/** Storage can throw when the browser blocks it (e.g. iOS "Block All Cookies"). */
+function readSessionFlag(): boolean {
+  try {
+    return sessionStorage.getItem(SESSION_KEY) !== null;
+  } catch {
+    return true;
+  }
+}
+
+function writeSessionFlag() {
+  try {
+    sessionStorage.setItem(SESSION_KEY, "1");
+  } catch {
+    // Storage unavailable; the welcome window may show again on reload.
+  }
 }
 
 export function Wallpaper() {
@@ -88,10 +105,10 @@ export function BhoomikaOS() {
     if (openParam && isAppId(openParam)) {
       const focus = params.get("focus") ?? undefined;
       wm.open(openParam, focus ? { focus } : {});
-    } else if (!sessionStorage.getItem(SESSION_KEY) && window.innerWidth >= 768) {
+    } else if (!readSessionFlag() && !window.matchMedia(MOBILE_QUERY).matches) {
       wm.open("about");
     }
-    sessionStorage.setItem(SESSION_KEY, "1");
+    writeSessionFlag();
     usePreferences.getState().setWelcomeSeen(true);
   }, []);
 

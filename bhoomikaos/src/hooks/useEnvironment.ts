@@ -27,7 +27,8 @@ export function useMediaQuery(query: string, fallback = false): boolean {
   );
 }
 
-export const useIsMobile = () => useMediaQuery("(max-width: 767px), (pointer: coarse) and (max-width: 1023px)");
+export const MOBILE_QUERY = "(max-width: 767px), (pointer: coarse) and (max-width: 1023px)";
+export const useIsMobile = () => useMediaQuery(MOBILE_QUERY);
 
 /** True once mounted on the client; used to gate localStorage-driven UI. */
 export function useMounted(): boolean {
