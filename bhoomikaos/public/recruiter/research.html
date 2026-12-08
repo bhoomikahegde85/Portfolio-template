@@ -349,7 +349,7 @@
   </div>
 
   <p class="lead">
-    The classifier is used as a validation probe, not as the main result. Before reading the score, I
+    The classifier is a validation probe; the checks around it are the main result. Before reading the score, I
     check whether the signal import, event structure, label provenance, QC choices, dog-level splits,
     and null comparison are strong enough to support interpretation. In the current run,
     leave-one-dog-out decoding gives macro AUC around 0.503. Since 0.5 is chance level for AUC, this
@@ -419,8 +419,8 @@
 
   <h2>2. Validation checks before decoding</h2>
   <p>
-    Before modeling, the dataset itself becomes the object of validation. The question is not
-    which classifier performs best, but whether the inputs can support a decoding claim at all.
+    Before modeling, I validate the dataset itself, to find out whether the inputs can support a
+    decoding claim at all.
   </p>
 
   <div class="wide-card">
@@ -505,7 +505,7 @@
 
   <h2>4. Method</h2>
   <p>
-    The analysis starts with the data, not the classifier. I verify the CNT import, event stream,
+    The analysis starts with the data. I verify the CNT import, event stream,
     candidate label mapping, QC choices, and subject structure first, because each of those can change
     what a decoding score means.
   </p>
@@ -523,7 +523,7 @@
 
   <h2>5. Results</h2>
   <p>
-    The AUC number is not the main output here. The CNT import bug is fixed and checksum verified,
+    The main output is the validation itself. The CNT import bug is fixed and checksum verified,
     event issues are logged per recording instead of pooled over, QC thresholds are stated instead of
     assumed, confounds are checked directly, and dog level decoding has an actual null distribution to
     compare against.
