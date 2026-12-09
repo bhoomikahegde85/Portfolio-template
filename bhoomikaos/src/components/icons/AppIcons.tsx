@@ -357,6 +357,38 @@ const ART: Record<IconId, Art> = {
     ),
   }),
 
+  /* Photo strip: four frames on a cream strip over a deep red curtain. */
+  photobooth: (g) => ({
+    defs: (
+      <>
+        {lin(g("bg"), [[0, "#e2453c"], [1, "#8f1424"]])}
+        {lin(g("paper"), [[0, "#fffdf7"], [1, "#ece4d2"]])}
+        {lin(g("frame"), [[0, "#5f6b8a"], [1, "#2c3148"]])}
+        <clipPath id={g("clip")}>
+          <path d={SQUIRCLE} />
+        </clipPath>
+      </>
+    ),
+    body: (
+      <g clipPath={`url(#${g("clip")})`}>
+        <rect width="100" height="100" fill={`url(#${g("bg")})`} />
+        {[14, 30, 46, 62, 78].map((x) => (
+          <rect key={x} x={x} y="0" width="3" height="100" fill="#000" opacity="0.1" />
+        ))}
+        <g transform="rotate(-8 50 50)" style={{ filter: "drop-shadow(0 3px 3px rgba(60,0,10,0.45))" }}>
+          <rect x="33" y="8" width="34" height="86" rx="2" fill={`url(#${g("paper")})`} />
+          {[12, 30, 48, 66].map((y) => (
+            <g key={y}>
+              <rect x="37" y={y} width="26" height="15" rx="1" fill={`url(#${g("frame")})`} />
+              <circle cx="50" cy={y + 6.5} r="3.2" fill="#f4c9a8" />
+              <path d={`M43.5 ${y + 15} a6.5 5 0 0 1 13 0z`} fill="#f4c9a8" />
+            </g>
+          ))}
+        </g>
+      </g>
+    ),
+  }),
+
   /* Machined gear: fine outer ring and a three-spoke inner gear. */
   settings: (g) => ({
     defs: (
