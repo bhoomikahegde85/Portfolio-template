@@ -34,6 +34,7 @@ const APP_COMPONENTS: Record<AppId, ComponentType<AppProps>> = {
   notes: load(() => import("@/components/apps/Notes")),
   calendar: load(() => import("@/components/apps/Calendar")),
   contact: load(() => import("@/components/apps/Contact")),
+  photobooth: load(() => import("@/components/apps/PhotoBooth")),
   settings: load(() => import("@/components/apps/Settings")),
   preview: load(() => import("@/components/apps/Preview")),
 };

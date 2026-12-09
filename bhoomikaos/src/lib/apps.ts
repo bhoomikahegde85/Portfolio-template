@@ -16,6 +16,7 @@ export type AppId =
   | "notes"
   | "calendar"
   | "contact"
+  | "photobooth"
   | "settings"
   | "preview";
 
@@ -155,6 +156,17 @@ export const APPS: Record<AppId, AppMeta> = {
     chrome: "unified",
     inDock: true,
     keywords: ["email", "reach", "hire", "linkedin", "github", "message", "contact"],
+  },
+  photobooth: {
+    id: "photobooth",
+    title: "Photo Booth",
+    menuTitle: "Photo Booth",
+    description: "Take photos and photo strips with your camera",
+    size: { w: 760, h: 640 },
+    minSize: { w: 460, h: 440 },
+    chrome: "titlebar",
+    inDock: true,
+    keywords: ["camera", "photo", "selfie", "strip", "webcam", "picture", "filters"],
   },
   settings: {
     id: "settings",

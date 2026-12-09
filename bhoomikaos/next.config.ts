@@ -40,7 +40,7 @@ const nextConfig: NextConfig = {
           // SAMEORIGIN (not DENY) so the in-app PDF viewer can frame /resume.pdf.
           { key: "X-Frame-Options", value: "SAMEORIGIN" },
           { key: "Referrer-Policy", value: "strict-origin-when-cross-origin" },
-          { key: "Permissions-Policy", value: "camera=(), microphone=(), geolocation=()" },
+          { key: "Permissions-Policy", value: "camera=(self), microphone=(), geolocation=()" },
         ],
       },
       {
