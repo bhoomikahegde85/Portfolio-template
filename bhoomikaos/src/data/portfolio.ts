@@ -342,7 +342,13 @@ export const portfolio: Portfolio = {
         },
       ],
       technologies: ["Graph features", "Credit-risk modelling", "Hurdle model", "Python"],
-      links: [],
+      links: [
+        {
+          label: "Read the paper (Springer)",
+          href: "https://link.springer.com/epdf/10.1007/s41060-026-01097-7?sharing_token=Ty0I3CvgYkphVgGA4dT7I_e4RwlQNchNByi7wbcMAY7Ud0GLF6pSHXjBhRSEekMpdHgvIwJps5HgXYy2qVTvqB2M3_dvQBNsAwuYrquPexzn3eLr9uA4A5E9qSdv4XUZ6oLsNbJQdyBga8C6mmkrycIyQ3zS20u7h_rN8wYQbXQ%3D",
+          kind: "paper",
+        },
+      ],
       figure: "defi-pipeline",
     },
     {
@@ -412,7 +418,7 @@ export const portfolio: Portfolio = {
       shortTitle: "Discrete Representation Learning",
       year: "2026",
       venue: "ICMLC",
-      status: "accepted",
+      status: "published",
       authors: "B. R. Hegde et al.",
       abstract:
         "A tour of discrete representation learning: VQ-VAE, product quantisation and other discrete latent models, compared on architecture, training objective and how they're used in generative modelling.",
@@ -423,7 +429,9 @@ export const portfolio: Portfolio = {
       findings: [],
       metrics: [],
       technologies: ["VQ-VAE", "Product quantisation", "Generative models"],
-      links: [],
+      links: [
+        { label: "Read the paper (Springer)", href: "https://link.springer.com/chapter/10.1007/978-3-032-31995-1_36", kind: "paper" },
+      ],
     },
     {
       id: "phase-stretch",
