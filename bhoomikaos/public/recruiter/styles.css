@@ -119,13 +119,9 @@ button { font: inherit; }
   height: var(--nav-h);
 }
 .nav {
-  display: flex; align-items: center; gap: 2rem;
+  display: flex; align-items: center; justify-content: center; gap: 2rem;
   max-width: calc(var(--content-max) + var(--page-pad) * 2);
   margin: 0 auto; padding: 0 var(--page-pad); height: 100%;
-}
-.nav-name {
-  font-family: var(--ff-display); font-weight: 600; font-size: 1.05rem;
-  margin-right: auto; color: var(--ink); letter-spacing: -.01em;
 }
 .nav-links { display: flex; gap: 1.625rem; }
 .nav-links a {
